@@ -38,7 +38,7 @@ flowchart TD
     N -- Pass --> O[Closed traceable feature]
 ```
 
-Before starting, configure `artifacts/repository-configuration.md` and the Product field in `artifacts/specs/spec-index.md`. The matching PRD must also pass the readiness gate in `AGENTS.md`. Do not proceed with SPEC drafting while either gate is incomplete.
+Before starting, configure `.agents/rules/engineering-profile.md` and the Product field in `artifacts/specs/spec-index.md`. The matching PRD must also pass the readiness gate in `AGENTS.md`. Do not proceed with SPEC drafting while either gate is incomplete.
 
 ## Files and Responsibilities
 

@@ -8,6 +8,7 @@ A domain-agnostic template repository for managing long-running Product Requirem
 ├── AGENTS.md                        # Repository & specification governance rules
 ├── .agents/
 │   ├── rules/spec-governance.md     # Workspace rule mirroring AGENTS.md
+│   ├── rules/engineering-profile.md # Repository-wide stack, platform, resource, and compliance details
 │   └── workflows/
 │       ├── prd-to-spec.md           # /prd-to-spec workflow
 │       └── spec-to-baseline.md      # /spec-to-baseline workflow
@@ -21,7 +22,6 @@ A domain-agnostic template repository for managing long-running Product Requirem
 │   ├── install_hooks.sh             # Installs .git/hooks/pre-commit
 │   └── prompts/                     # Domain-agnostic writer, critic, and merger prompts
 ├── artifacts/
-│   ├── repository-configuration.md  # Repository-wide stack, resource, and compliance settings
 │   ├── prds/                        # Write-once Lean PRDs ("Why", scope, non-goals)
 │   ├── specs/
 │   │   ├── spec-index.md            # Master router, capability/ID registry, Feature Ledger
@@ -35,7 +35,7 @@ A domain-agnostic template repository for managing long-running Product Requirem
 ## Quick Start: Customizing for Your Project
 
 1. **Clone or fork** this template repository for your target project.
-2. **Customize `artifacts/repository-configuration.md`**:
+2. **Customize `.agents/rules/engineering-profile.md`**:
    - Replace the target stack/platform, system/resource constraint, and compliance/security placeholders with repository-specific values. Use `N/A` with a short rationale only when a category does not apply.
 3. **Customize `artifacts/specs/spec-index.md`**:
    - Replace `<Product Name>` and the `CAP-01`–`CAP-04` domains/ranges as needed. Define NFR requirements in the capability baseline files.
