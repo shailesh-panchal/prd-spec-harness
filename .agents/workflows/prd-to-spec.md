@@ -4,7 +4,7 @@ description: Draft and validate an active Feature SPEC (SPEC-XXX) from a Lean PR
 
 # Workflow: `/prd-to-spec`
 
-1. Read `AGENTS.md`, `artifacts/specs/spec-index.md`, and the target Lean PRD (`artifacts/prds/prd-XXX-<slug>.md`).
+1. Read `AGENTS.md` and `.agents/rules/engineering-profile.md`. Verify the engineering profile and Product field in `artifacts/specs/spec-index.md` pass the repository configuration gate. If any required value is missing, unresolved, or a template placeholder, stop and report the exact fields that need configuration. Then read `artifacts/specs/spec-index.md` and the matching, non-superseded Lean PRD (`artifacts/prds/prd-XXX-<slug>.md`); confirm the PRD passes the readiness gate in `AGENTS.md` before drafting.
 2. Identify **only** the touched `CAP-XX` files in `artifacts/specs/baseline/` and read them. Do not load unrelated capability baselines.
 3. Follow `.harness/prompts/writer.md` to draft `artifacts/specs/active/spec-XXX-<slug>.md` using `artifacts/specs/active/feature-spec-template.md`, allocating the next free `FR-XXX` / `NFR-XXX` IDs within each `CAP-XX` range.
 4. Complete the SPEC PRD-to-SPEC Coverage Matrix: every concrete PRD `In Scope` bullet must map to one or more defined, testable FR/NFR requirements; no `Out of Scope` item may be implemented.
