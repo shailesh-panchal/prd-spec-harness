@@ -8,7 +8,7 @@ Inputs:
 Execution Rules:
 1. Read `AGENTS.md`, `{{PRD_PATH}}`, and `artifacts/specs/spec-index.md` first.
 2. Identify ONLY the `CAP-XX` files in `artifacts/specs/baseline/` affected by this PRD. Do NOT load unrelated `cap-XX-*.md` files.
-3. Check the highest existing `FR-XXX` and `NFR-XXX` numbers in the touched `artifacts/specs/baseline/cap-XX-*.md` files and `artifacts/specs/spec-index.md` so new IDs never collide or reuse deprecated numbers.
+3. Use FR/NFR numeric suffixes of at least three digits; suffixes may grow beyond 999 (for example, `FR-1000`). Check the highest existing `FR-XXX` and `NFR-XXX` numbers in the touched `artifacts/specs/baseline/cap-XX-*.md` files and `artifacts/specs/spec-index.md` so new IDs never collide or reuse deprecated numbers.
 4. Draft `{{SPEC_PATH}}` using `artifacts/specs/active/feature-spec-template.md`:
    - Copy every concrete PRD `In Scope` bullet verbatim into the PRD-to-SPEC Coverage Matrix and map it to one or more allocated `FR-XXX`/`NFR-XXX` requirements.
    - Verify every mapped requirement exists in the SPEC and has testable acceptance criteria or a verification method. Do not add requirements for PRD `Out of Scope` items; report any outcome that cannot be made testable for PRD clarification.

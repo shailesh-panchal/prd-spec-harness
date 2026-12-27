@@ -42,8 +42,10 @@ def main() -> int:
         if path.startswith("artifacts/specs/active/spec-") and status != "D":
             if not index_modified:
                 errors.append(f"{path} was modified without updating specs/spec-index.md")
-            spec_num = re.search(r"spec-(\d+)-", p.name)
-            if spec_num:
+            spec_num = re.search(r"spec-(\d{3,})-", p.name)
+            if not spec_num:
+                errors.append(f"Malformed SPEC filename; expected spec-<3+ digit ID>-<slug>.md: {p.name}")
+            else:
                 prds = list((BASE_DIR / "prds").glob(f"prd-{spec_num.group(1)}-*.md"))
                 if not prds:
                     errors.append(f"Missing matching parent PRD for {p.name}")
@@ -61,7 +63,7 @@ def main() -> int:
             if not archiving_spec:
                 diff = git_staged_diff(path)
                 is_bug_patch = bool(re.search(r"\[MODIFIED\s*\|\s*fix-BUG-\d+\]", diff))
-                is_nfr_or_edge_patch = bool(re.search(r"^\+.*(\*\*NFR-\d+\*\*|\|\s*<|Edge Case)", diff, re.M))
+                is_nfr_or_edge_patch = bool(re.search(r"^\+.*(\*\*NFR-\d{3,}\*\*|\|\s*<|Edge Case)", diff, re.M))
                 if not (is_bug_patch or is_nfr_or_edge_patch):
                     errors.append(
                         f"Direct edit to {path} blocked by AGENTS.md Section 6: "
@@ -71,7 +73,7 @@ def main() -> int:
         # Rule 3: Guard source/test code referencing unapproved or unknown SPEC-XXX
         if not path.startswith("artifacts/") and not path.startswith(".harness/") and status != "D":
             diff = git_staged_diff(path)
-            referenced_specs = set(re.findall(r"\[(SPEC-\d+)\]", diff))
+            referenced_specs = set(re.findall(r"\[(SPEC-\d{3,})\]", diff))
             for spec_id in referenced_specs:
                 if spec_id not in index_text:
                     errors.append(f"{path} references {spec_id}, which is not registered in spec-index.md")

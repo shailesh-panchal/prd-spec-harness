@@ -21,7 +21,7 @@ def validate_merge(spec_id: str, spec_filename: str, release_ver: str, base_dir:
     index_text = index_path.read_text(encoding="utf-8")
 
     # 2. Extract all FR/NFR IDs and target CAPs from archived spec
-    req_ids = re.findall(r"^-\s+\*\*((?:FR|NFR)-\d+)\*\*\s+`\[(NEW|MODIFIED|DEPRECATED)", archive_text, re.M)
+    req_ids = re.findall(r"^-\s+\*\*((?:FR|NFR)-\d{3,})\*\*\s+`\[(NEW|MODIFIED|DEPRECATED)", archive_text, re.M)
     target_caps = re.findall(r"Target:\s+(CAP-\d+)", archive_text)
 
     if not req_ids:
@@ -63,7 +63,7 @@ def validate_merge(spec_id: str, spec_filename: str, release_ver: str, base_dir:
     else:
         if ledger_cells[2] != expected_status:
             errors.append(f"spec-index.md Feature Ledger status for {spec_id} must be '{expected_status}'")
-        reserved_ids = set(re.findall(r"\b(?:FR|NFR)-\d{3}\b", ledger_cells[4]))
+        reserved_ids = set(re.findall(r"\b(?:FR|NFR)-\d{3,}\b", ledger_cells[4]))
         for req_id, _ in req_ids:
             if req_id not in reserved_ids:
                 errors.append(f"Merged requirement ID {req_id} is missing from the Feature Ledger Reserved FR/NFR IDs cell")
@@ -71,7 +71,7 @@ def validate_merge(spec_id: str, spec_filename: str, release_ver: str, base_dir:
     return errors
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 4 or not re.fullmatch(r"SPEC-\d{3,}", sys.argv[1]) or not re.fullmatch(r"spec-\d{3,}-.+\.md", sys.argv[2], re.IGNORECASE):
         print("Usage: validate_merge.py <SPEC-XXX> <spec-XXX-slug.md> <vX.Y>", file=sys.stderr)
         sys.exit(2)
 

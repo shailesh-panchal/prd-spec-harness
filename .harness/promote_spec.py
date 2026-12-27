@@ -12,7 +12,7 @@ def promote(spec_path: Path, index_path: Path) -> list[str]:
 
     spec_text = spec_path.read_text(encoding="utf-8")
     index_text = index_path.read_text(encoding="utf-8")
-    spec_match = re.search(r"spec-(\d+)-", spec_path.name, re.IGNORECASE)
+    spec_match = re.search(r"spec-(\d{3,})-", spec_path.name, re.IGNORECASE)
     if not spec_match:
         return [f"Cannot determine SPEC ID from filename: {spec_path.name}"]
     spec_id = f"SPEC-{spec_match.group(1)}"

@@ -1,4 +1,5 @@
 # PRD-XXX: <Feature or Initiative Title>
+<!-- Use a numeric suffix of at least three digits; suffixes may grow beyond 999 (for example, PRD-1000). -->
 - **Status:** Draft | Approved | Superseded
 - **Target Stack / Platform:** <Target Stack>
 - **Owner:** <Name / Role> | **Date:** YYYY-MM-DD

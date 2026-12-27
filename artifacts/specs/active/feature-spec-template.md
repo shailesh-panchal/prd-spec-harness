@@ -1,10 +1,12 @@
 # SPEC-XXX: <Feature Title>
+<!-- SPEC suffix must match its parent PRD suffix. PRD/SPEC/FR/NFR suffixes use at least three digits and may grow beyond 999. -->
 - **Parent PRD:** PRD-XXX (`artifacts/prds/prd-XXX-<slug>.md`)
 - **Target Capabilities:** CAP-XX (`baseline/cap-XX-<slug>.md`), CAP-YY (`baseline/cap-YY-<slug>.md`)
 - **Status:** Draft | Ready for Dev | In Verification | Merged | Abandoned
 - **Target Release:** Unscheduled | vX.Y *(leave `Unscheduled` until estimation is complete)*
 
 > **Template Rules:**
+> - FR/NFR IDs use the next unclaimed number inside the target CAP range. Numeric suffixes may exceed three digits (for example, `FR-1000`); never reuse or renumber claimed IDs.
 > - **`[MANDATORY]`** sections must always be populated.
 > - **`[CONDITIONAL]`** sections must be populated if the feature touches that area; otherwise keep the header and write `N/A — <brief reason>`.
 > - **`[RECOMMENDED]`** sections should be included whenever external inputs, concurrency, or failure modes exist.

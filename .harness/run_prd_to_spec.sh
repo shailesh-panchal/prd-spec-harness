@@ -12,6 +12,10 @@ INDEX_PATH="$BASE_DIR/specs/spec-index.md"
 AGENT_CMD="${AGENT_CMD:-codex exec --full-auto}"
 
 FILENAME=$(basename "$PRD_PATH")
+if [[ ! "$FILENAME" =~ ^prd-[0-9]{3,}-[A-Za-z0-9][A-Za-z0-9-]*\.md$ ]]; then
+  echo "Invalid PRD filename: expected prd-<3+ digit ID>-<slug>.md" >&2
+  exit 2
+fi
 SPEC_NAME="${FILENAME/prd-/spec-}"
 SPEC_PATH="$BASE_DIR/specs/active/$SPEC_NAME"
 

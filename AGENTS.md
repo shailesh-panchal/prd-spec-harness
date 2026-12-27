@@ -41,21 +41,22 @@ artifacts/
 - Assign the next unused `CAP-XX` identifier. Capability IDs and all previously allocated FR/NFR IDs and ranges are permanent, including IDs/ranges belonging to retired capabilities; never reuse them.
 - In `spec-index.md`, allocate separate contiguous FR and NFR ranges starting above the highest range already reserved for each ID type. Size each range for the capability's anticipated requirements and reasonable growth, and verify it does not overlap any current or historical allocation. Do not shrink or repurpose another capability's range to make room.
 - Register the new capability, baseline path, and both reserved ranges in the Capability & ID Registry before assigning requirement IDs or drafting its active SPEC. Create its baseline file from `cap-baseline-template.md`; keep requirement definitions in that baseline, not in the index.
-- If the available ID format cannot represent a non-overlapping range, stop allocation and update the numbering format by an explicit registry-wide policy before proceeding. Never work around exhaustion by reusing or renumbering IDs.
+- FR/NFR numeric suffixes support three or more digits and can grow above 999. If a validator or integration cannot parse an extended suffix, update that tooling before assigning the ID. Never work around exhaustion by reusing or renumbering IDs.
 - Update the index and create the capability baseline as one coordinated change. Include the new registry row in the same operation that adds the capability's first active SPEC.
 
 ---
 
 ## 3. Deterministic ID & Traceability Rules
 1. **1:1 Feature Pairing:** Every `PRD-XXX` maps to `SPEC-XXX` using the exact same numeric ID (`PRD-018` <-> `SPEC-018`).
-2. **Non-Overlapping ID Ranges:** Allocate new `FR-XXX` and `NFR-XXX` IDs strictly within the reserved ranges defined in `artifacts/specs/spec-index.md` for each `CAP-XX`.
-3. **Permanent IDs (No Renumbering):** Capability ranges are pools for their capability; IDs in a range that have never been claimed remain available to that capability. Once an individual `FR-XXX` or `NFR-XXX` is claimed in a Feature Ledger row, never reuse, recycle, or renumber it. If a claimed ID is no longer used, keep it in that row's **Reserved FR/NFR IDs** cell marked `(unused; retired)`.
-4. **Provenance Tags:** Every requirement in `artifacts/specs/baseline/cap-XX-*.md` must preserve its inline provenance tag:
+2. **ID Width:** `PRD`, `SPEC`, `FR`, and `NFR` numeric suffixes contain at least three digits and may grow beyond three digits (`PRD-001`, `FR-999`, `FR-1000`). Keep existing IDs unchanged; do not add leading zeroes to IDs with four or more digits. `CAP-XX` formatting is unchanged.
+3. **Non-Overlapping ID Ranges:** Allocate new `FR-XXX` and `NFR-XXX` IDs strictly within the reserved ranges defined in `artifacts/specs/spec-index.md` for each `CAP-XX`. Capability ranges may extend above 999; update the registry before claiming IDs in an extended range.
+4. **Permanent IDs (No Renumbering):** Capability ranges are pools for their capability; IDs in a range that have never been claimed remain available to that capability. Once an individual `FR-XXX` or `NFR-XXX` is claimed in a Feature Ledger row, never reuse, recycle, or renumber it. If a claimed ID is no longer used, keep it in that row's **Reserved FR/NFR IDs** cell marked `(unused; retired)`.
+5. **Provenance Tags:** Every requirement in `artifacts/specs/baseline/cap-XX-*.md` must preserve its inline provenance tag:
    - `[ACTIVE | origin: PRD-XXX/SPEC-XXX]`
    - `[ACTIVE | origin: PRD-XXX/SPEC-XXX | updated: PRD-YYY/SPEC-YYY]`
    - `[DEPRECATED | origin: PRD-XXX/SPEC-XXX | deprecated: PRD-ZZZ/SPEC-ZZZ]`
-5. **Downstream Tagging:** Reference `[SPEC-XXX][FR-XXX]` in architecture mappings, Git commit headers, and automated test case names/descriptions.
-6. **Requirement Syntax Rules:**
+6. **Downstream Tagging:** Reference `[SPEC-XXX][FR-XXX]` in architecture mappings, Git commit headers, and automated test case names/descriptions.
+7. **Requirement Syntax Rules:**
    - **Frontend / UI & External Interfaces:** Use **Gherkin** (`Given / When / Then`).
    - **Backend / Core Logic / Daemons:** Use **EARS** (`When <trigger>, the system shall <response>`; `If <condition>, then the system shall <response>`).
    - **System-Wide & Cross-Cutting:** Use **State-Driven / Ubiquitous** syntax (`While <context>, the system must <invariant>`).

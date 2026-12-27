@@ -110,7 +110,9 @@ AGENT_CMD=gemini ./.harness/run_prd_to_spec.sh artifacts/prds/prd-018-example.md
 | `Merged` | `Merged (vX.Y)` | Shipped deltas are consolidated and the SPEC is archived. |
 | `Abandoned` | `Abandoned` | Feature is canceled; archive without a baseline merge. |
 
-Capability FR/NFR ranges are pools for their capability. A number that has never been claimed remains available within that capability. Once a SPEC claims an individual ID, keep it in the Feature Ledger's **Reserved FR/NFR IDs** cell. If its requirement is dropped or the feature is abandoned, mark the ID `(unused; retired)` and never reuse it. Preserve reservations when merging.
+`PRD`, `SPEC`, `FR`, and `NFR` numeric suffixes have a minimum width of three digits and can grow beyond 999 (for example, `SPEC-1000` and `FR-1000`). Existing IDs are never renumbered or re-padded. `CAP-XX` identifiers retain their existing format.
+
+Capability FR/NFR ranges are pools for their capability. A number that has never been claimed remains available within that capability. When extending a range, update the registry first and check that the new range overlaps no current or historical allocation. Once a SPEC claims an individual ID, keep it in the Feature Ledger's **Reserved FR/NFR IDs** cell. If its requirement is dropped or the feature is abandoned, mark the ID `(unused; retired)` and never reuse it. Preserve reservations when merging.
 
 ## SPEC Validator: `validate_spec.py`
 

@@ -53,7 +53,7 @@ def extract_coverage_rows(spec_text: str) -> list[tuple[str, str, str]]:
 def parse_index_ranges(index_text: str) -> dict:
     ranges = {}
     pattern = re.compile(
-        r"\|\s*\*\*(CAP-\d+)\*\*\s*\|[^|]+\|[^|]+\|\s*`FR-(\d+)`\s*-\s*`FR-(\d+)`\s*\|\s*`NFR-(\d+)`\s*-\s*`NFR-(\d+)`"
+        r"\|\s*\*\*(CAP-\d+)\*\*\s*\|[^|]+\|[^|]+\|\s*`FR-(\d{3,})`\s*-\s*`FR-(\d{3,})`\s*\|\s*`NFR-(\d{3,})`\s*-\s*`NFR-(\d{3,})`"
     )
     for m in pattern.finditer(index_text):
         cap, fr_s, fr_e, nfr_s, nfr_e = m.groups()
@@ -82,8 +82,8 @@ def validate(spec_path: Path, prd_path: Path, index_path: Path) -> list[str]:
     index_text = index_path.read_text(encoding="utf-8")
 
     # 1. Verify 1:1 PRD <-> SPEC ID Pairing
-    prd_num = re.search(r"prd-(\d+)-", prd_path.name)
-    spec_num = re.search(r"spec-(\d+)-", spec_path.name)
+    prd_num = re.search(r"prd-(\d{3,})-", prd_path.name)
+    spec_num = re.search(r"spec-(\d{3,})-", spec_path.name)
     if not prd_num or not spec_num or prd_num.group(1) != spec_num.group(1):
         errors.append(f"ID mismatch: {prd_path.name} must map 1:1 to spec-{prd_num.group(1) if prd_num else 'XXX'}-*.md")
     spec_id = f"SPEC-{spec_num.group(1)}" if spec_num else "SPEC-XXX"
@@ -110,7 +110,7 @@ def validate(spec_path: Path, prd_path: Path, index_path: Path) -> list[str]:
             if current_cap not in cap_ranges:
                 errors.append(f"Unknown capability '{current_cap}' not found in spec-index.md")
 
-        fr_match = re.match(r"^-\s+\*\*(FR-(\d+))\*\*\s+`\[(NEW|MODIFIED|DEPRECATED)", line)
+        fr_match = re.match(r"^-\s+\*\*(FR-(\d{3,}))\*\*\s+`\[(NEW|MODIFIED|DEPRECATED)", line)
         if fr_match:
             full_id, num_str, tag = fr_match.groups()
             allocated_ids.append((full_id, tag))
@@ -121,7 +121,7 @@ def validate(spec_path: Path, prd_path: Path, index_path: Path) -> list[str]:
                 if not (low <= int(num_str) <= high):
                     errors.append(f"{full_id} is outside {current_cap} allocated range FR-{low:03d}..FR-{high:03d}")
 
-        nfr_match = re.match(r"^-\s+\*\*(NFR-(\d+))\*\*\s+`\[(NEW|MODIFIED|DEPRECATED)[^`]*Target:\s+(CAP-\d+)", line)
+        nfr_match = re.match(r"^-\s+\*\*(NFR-(\d{3,}))\*\*\s+`\[(NEW|MODIFIED|DEPRECATED)[^`]*Target:\s+(CAP-\d+)", line)
         if nfr_match:
             full_id, num_str, tag, target_cap = nfr_match.groups()
             allocated_ids.append((full_id, tag))
@@ -145,7 +145,7 @@ def validate(spec_path: Path, prd_path: Path, index_path: Path) -> list[str]:
             continue
         mapped_ids = set()
         for _, mapped_cell, _ in matching_rows:
-            mapped_ids.update(re.findall(r"\b(?:FR|NFR)-\d{3}\b", mapped_cell))
+            mapped_ids.update(re.findall(r"\b(?:FR|NFR)-\d{3,}\b", mapped_cell))
         if not mapped_ids:
             errors.append(f"PRD in-scope outcome has no mapped FR/NFR requirement ID: '{outcome}'")
             continue
@@ -155,7 +155,7 @@ def validate(spec_path: Path, prd_path: Path, index_path: Path) -> list[str]:
                 continue
             req_heading = re.compile(rf"^\s*-\s+\*\*{re.escape(req_id)}\*\*", re.MULTILINE)
             match = req_heading.search(spec_text)
-            next_req = re.compile(r"^\s*-\s+\*\*(?:FR|NFR)-\d{3}\*\*", re.MULTILINE)
+            next_req = re.compile(r"^\s*-\s+\*\*(?:FR|NFR)-\d{3,}\*\*", re.MULTILINE)
             next_match = next_req.search(spec_text, match.end()) if match else None
             requirement_block = spec_text[match.start():next_match.start() if next_match else len(spec_text)] if match else ""
             verification_field = "Verification Method" if req_id.startswith("NFR-") else "Acceptance Criteria"
@@ -179,7 +179,7 @@ def validate(spec_path: Path, prd_path: Path, index_path: Path) -> list[str]:
                 errors.append(f"Feature Ledger status must be '{expected_ledger_status}' when SPEC status is '{spec_status}'.")
 
         if len(ledger_cells) >= 6:
-            reserved_ids = set(re.findall(r"\b(?:FR|NFR)-\d{3}\b", ledger_cells[4]))
+            reserved_ids = set(re.findall(r"\b(?:FR|NFR)-\d{3,}\b", ledger_cells[4]))
             for req_id, _ in allocated_ids:
                 if req_id not in reserved_ids:
                     errors.append(f"Allocated ID {req_id} is missing from the Feature Ledger Reserved FR/NFR IDs cell.")

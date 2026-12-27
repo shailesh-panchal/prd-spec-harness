@@ -11,7 +11,11 @@ RELEASE_VER="$2"   # e.g., v1.1
 AGENT_CMD="${AGENT_CMD:-codex exec --full-auto}"
 
 SPEC_FILENAME=$(basename "$SPEC_PATH")
-SPEC_NUM=$(echo "$SPEC_FILENAME" | grep -oE 'spec-[0-9]+' | grep -oE '[0-9]+')
+if [[ ! "$SPEC_FILENAME" =~ ^spec-[0-9]{3,}-.+\.md$ ]]; then
+  echo "Invalid SPEC filename: expected spec-<3+ digit ID>-<slug>.md" >&2
+  exit 2
+fi
+SPEC_NUM=$(echo "$SPEC_FILENAME" | grep -oE 'spec-[0-9]{3,}' | grep -oE '[0-9]{3,}')
 SPEC_ID="SPEC-$SPEC_NUM"
 
 MAX_RETRIES=3
