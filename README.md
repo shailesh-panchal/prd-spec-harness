@@ -49,6 +49,8 @@ A domain-agnostic template repository for managing long-running Product Requirem
 
 For the full workflow, script-by-script reference, validator behavior, and pre-commit guardian details, see [reference/harness-guide.md](reference/harness-guide.md).
 
+For a slide-style overview of all three agent workflows, see [reference/workflows-presentation.md](reference/workflows-presentation.md).
+
 ### Option A: Inside Antigravity (Slash Commands) or Copilot, Codex (@ command)
 - **`/prd-to-spec`**: Draft a delta `SPEC-XXX` from a Lean `PRD-XXX`, run `validate_spec.py`, and review against the critic checklist. After approval, set the SPEC to `Ready for Dev` and its ledger row to `Active`.
 - **`/spec-to-baseline`**: Consolidate an approved/shipped `SPEC-XXX` into `artifacts/specs/baseline/cap-XX-*.md`, update `spec-index.md`, archive the spec, and run `validate_merge.py`.
