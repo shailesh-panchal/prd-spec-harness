@@ -23,16 +23,29 @@
 | :--- | :--- | :--- |
 | <Copy one PRD in-scope outcome> | `FR-XXX`, `NFR-XXX` | <Acceptance criteria or verification method section/reference> |
 
-## 3. Interface Contracts, Data Schemas & State Lifecycle `[CONDITIONAL]`
+## 3. User Scenarios & Testing `[MANDATORY]`
+> Prioritize end-to-end user/system journeys independently testable as vertical slices.
+> Map each scenario to its target `CAP-XX` and the `FR-XXX`/`NFR-XXX` IDs defined in Sections 5–6.
+
+### Scenario US-1: <Short Title> (Priority: P1)
+- **Target Capabilities:** `CAP-XX`, `CAP-YY`
+- **Mapped Requirements:** `FR-XXX`, `NFR-XXX`
+- **Why this priority:** <1-line user/business impact>
+- **Independent Test:** <How QA/engineering can verify this scenario alone>
+- **Acceptance Scenarios:**
+  1. **Given** <initial state>, **When** <user/system action>, **Then** <expected outcome>.
+  2. **Given** <edge/failure state>, **When** <action>, **Then** <expected fallback/error>.
+
+## 4. Interface Contracts, Data Schemas & State Lifecycle `[CONDITIONAL]`
 > Include if adding/modifying APIs, IPC messages, config keys, or state machines. Otherwise mark `N/A — No changes to baseline interfaces, schemas, or state machines.`
 
-### 3.1 API / IPC / Protocol Endpoints `[CONDITIONAL]`
+### 4.1 API / IPC / Protocol Endpoints `[CONDITIONAL]`
 
 | Interface | Method / Command | Path / Socket / Topic | Auth / Role | Request Schema | Response / Error Codes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `<REST / IPC / ONVIF>` | `<POST / GET / CALL>` | `</api/v1/resource>` | `<Admin / Operator>` | `<Schema ref>` | `<200, 400, 401, 409>` |
 
-### 3.2 Data Models & Persistent Configuration `[CONDITIONAL]`
+### 4.2 Data Models & Persistent Configuration `[CONDITIONAL]`
 - **Payload / Struct Schema (`<SchemaName>`):**
   ```json
   {
@@ -41,11 +54,11 @@
   ```
 - **Persistent Config / Storage Keys:**
 
-  | Key / Parameter | Type | Default | Bounds / Allowed Values | Storage Location |
-  | :--- | :--- | :--- | :--- | :--- |
-  | `<config.key_name>` | `<uint32 / bool / string>` | `<default>` | `<min..max or enum>` | `<NVRAM / Flash / DB>` |
+  | Key / Parameter | Type | Default | Bounds / Allowed Values |
+  | :--- | :--- | :--- | :--- |
+  | `<config.key_name>` | `<uint32 / bool / string>` | `<default>` | `<min..max or enum>` |
 
-### 3.3 State Machine & Lifecycle Transitions `[CONDITIONAL]`
+### 4.3 State Machine & Lifecycle Transitions `[CONDITIONAL]`
 > Define valid states and allowed transitions for stateful workflows, sessions, or daemons.
 
 | Current State | Trigger / Event | Guard Condition | Next State | Side Effect / Action |
@@ -53,7 +66,7 @@
 | `IDLE` | `<Start command>` | `<Valid config>` | `ACTIVE` | `<Initialize resource>` |
 | `ACTIVE` | `<Fault / Timeout>` | `<Retry count >= max>` | `ERROR` | `<Release resource, emit fault>` |
 
-## 4. Delta Functional Requirements (Grouped by Target Capability) `[MANDATORY]`
+## 5. Delta Functional Requirements (Grouped by Target Capability) `[MANDATORY]`
 > Tags: `[NEW]` | `[MODIFIED]` (cite prior behavior) | `[DEPRECATED]` (cite replacement)
 >
 > **Requirement Syntax Rules (Mandatory):**
@@ -81,7 +94,7 @@
   - **Change Note:** <Exact delta from current `baseline/cap-XX` definition>.
   - **Acceptance Criteria:** <Testable verification condition>.
 
-## 5. Delta Non-Functional Requirements `[CONDITIONAL]`
+## 6. Delta Non-Functional Requirements `[CONDITIONAL]`
 > Include if the feature impacts latency, RAM/flash budgets, CPU, throughput, or resource limits. Otherwise mark `N/A — Governed by existing baseline NFRs.`
 > For system-wide and cross-cutting NFRs, use: `While <operational context>, the system must <measurable constraint>.`
 
@@ -89,22 +102,22 @@
   - **Constraint:** `While <system state/context>, the system must <measurable latency, memory, storage, throughput, or security rule>.`
   - **Verification Method:** <Benchmark / automated test / static check>.
 
-## 6. Security, Compatibility & Observability `[CONDITIONAL]`
+## 7. Security, Compatibility & Observability `[CONDITIONAL]`
 > Include subsections touched by this feature; mark untouched subsections `N/A`.
 
-### 6.1 Access Control & Data Protection `[CONDITIONAL]`
+### 7.1 Access Control & Data Protection `[CONDITIONAL]`
 - **Authorization / RBAC:** `The system must restrict <operation/endpoint> to <authorized roles/identities> and reject unauthorized callers with <403 Forbidden / EACCES>.`
 - **Sensitive Data Handling:** `The system must <encrypt at rest/in transit> and must not log <credentials, tokens, keys, or PII> in plaintext.`
 
-### 6.2 Backward Compatibility & Migration `[CONDITIONAL]`
+### 7.2 Backward Compatibility & Migration `[CONDITIONAL]`
 - **Upgrade / Legacy Behavior:** <How the system handles existing stored configuration, older client requests, or missing fields during upgrade/downgrade.>
 - **Deprecation Policy:** <Timeline or version window before `[DEPRECATED]` interfaces are removed, if applicable.>
 
-### 6.3 Observability & Diagnostics `[CONDITIONAL]`
+### 7.3 Observability & Diagnostics `[CONDITIONAL]`
 - **Audit & Fault Logs:** `When <critical state transition, security failure, or fault> occurs, the system shall emit a structured log entry at <INFO | WARN | ERROR> level containing <event_id, correlation_id, reason_code>.`
 - **Metrics / Health Telemetry:** <Counters, gauges, or diagnostic status fields exposed for monitoring and QA verification.>
 
-## 7. Interface & State Edge Cases `[RECOMMENDED]`
+## 8. Interface & State Edge Cases `[RECOMMENDED]`
 > Include whenever external inputs, network drops, timeouts, or concurrent operations can fail.
 
 | Scenario / Input | Expected System Behavior | Error Code / Response |
@@ -112,7 +125,7 @@
 | <e.g., Connection drop mid-operation> | <Rollback to previous state> | `<Error code>` |
 | <e.g., Concurrent duplicate request> | <Reject second request> | `<409 Conflict>` |
 
-## 8. Assumptions & Spec-Level Open Questions `[MANDATORY — Gate]`
+## 9. Assumptions & Spec-Level Open Questions `[MANDATORY — Gate]`
 > Must be resolved and cleared before transitioning status to `Ready for Dev`.
 
 - **Assumption:** <Explicitly stated assumption>

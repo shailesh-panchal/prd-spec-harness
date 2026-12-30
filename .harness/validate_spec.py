@@ -7,10 +7,12 @@ BANNED_WORDS = [r"\btbd\b", r"\btodo\b", r"\betc\b", r"\bfast\b", r"\buser-frien
 REQUIRED_SECTIONS = [
     "## 1. Feature Summary & Behavioral Flow",
     "## 2. PRD-to-SPEC Coverage Matrix",
-    "## 3. Delta Functional Requirements",
-    "## 4. Delta Non-Functional Requirements",
-    "## 5. Interface & State Edge Cases",
-    "## 6. Assumptions & Spec-Level Open Questions",
+    "## 3. User Scenarios & Testing",
+    "## 4. Interface Contracts, Data Schemas & State Lifecycle",
+    "## 5. Delta Functional Requirements",
+    "## 6. Delta Non-Functional Requirements",
+    "## 8. Interface & State Edge Cases",
+    "## 9. Assumptions & Spec-Level Open Questions",
 ]
 
 def normalize_text(value: str) -> str:
@@ -39,7 +41,7 @@ def extract_coverage_rows(spec_text: str) -> list[tuple[str, str, str]]:
     in_matrix = False
     rows = []
     for line in lines:
-        if line.strip() == "## 2. PRD-to-SPEC Coverage Matrix":
+        if line.strip().startswith("## 2. PRD-to-SPEC Coverage Matrix"):
             in_matrix = True
             continue
         if in_matrix and line.startswith("## "):

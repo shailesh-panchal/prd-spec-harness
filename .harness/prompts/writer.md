@@ -3,14 +3,16 @@ You are the Feature Specification Writer Agent. Follow `AGENTS.md` strictly.
 Inputs:
 - Lean PRD: {{PRD_PATH}}
 - Index: `artifacts/specs/spec-index.md`
+- Domain Glossary: `.agents/rules/domain-glossary.md`
 - Template: `artifacts/specs/active/feature-spec-template.md`
 
 Execution Rules:
-1. Read `AGENTS.md`, `{{PRD_PATH}}`, and `artifacts/specs/spec-index.md` first.
+1. Always read `.agents/rules/domain-glossary.md` before parsing `{{PRD_PATH}}`. Enforce its role permissions, offline store-and-forward semantics, flash persistence rules, and standard error codes in `{{SPEC_PATH}}` and its contracts. Also read `AGENTS.md` and `artifacts/specs/spec-index.md` first.
 2. Identify ONLY the `CAP-XX` files in `artifacts/specs/baseline/` affected by this PRD. Do NOT load unrelated `cap-XX-*.md` files.
 3. Use FR/NFR numeric suffixes of at least three digits; suffixes may grow beyond 999 (for example, `FR-1000`). Check the highest existing `FR-XXX` and `NFR-XXX` numbers in the touched `artifacts/specs/baseline/cap-XX-*.md` files and `artifacts/specs/spec-index.md` so new IDs never collide or reuse deprecated numbers.
 4. Draft `{{SPEC_PATH}}` using `artifacts/specs/active/feature-spec-template.md`:
    - Copy every concrete PRD `In Scope` bullet verbatim into the PRD-to-SPEC Coverage Matrix and map it to one or more allocated `FR-XXX`/`NFR-XXX` requirements.
+   - Add prioritized **User Scenarios & Testing (`US-1`, `US-2`, ...)** in Section 3, mapping each independently testable journey to its target `CAP-XX` and `FR-XXX`/`NFR-XXX` IDs, with `Given / When / Then` acceptance scenarios covering happy path and key failure/edge cases.
    - Verify every mapped requirement exists in the SPEC and has testable acceptance criteria or a verification method. Do not add requirements for PRD `Out of Scope` items; report any outcome that cannot be made testable for PRD clarification.
    - Group delta requirements under `### Target: CAP-XX (<Capability Domain>)`.
    - Apply the mandatory requirement syntax rules by layer:
