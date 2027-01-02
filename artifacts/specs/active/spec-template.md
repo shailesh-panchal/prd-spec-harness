@@ -27,10 +27,9 @@
 > Prioritize end-to-end user/system journeys independently testable as vertical slices.
 > Map each scenario to its target `CAP-XX` and the `FR-XXX`/`NFR-XXX` IDs defined in Sections 5–6.
 
-### Scenario US-1: <Short Title> (Priority: P1)
+### Scenario US-1: <Short Title>
 - **Target Capabilities:** `CAP-XX`, `CAP-YY`
 - **Mapped Requirements:** `FR-XXX`, `NFR-XXX`
-- **Why this priority:** <1-line user/business impact>
 - **Independent Test:** <How QA/engineering can verify this scenario alone>
 - **Acceptance Scenarios:**
   1. **Given** <initial state>, **When** <user/system action>, **Then** <expected outcome>.

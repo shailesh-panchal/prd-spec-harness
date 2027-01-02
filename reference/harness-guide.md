@@ -58,13 +58,18 @@ Before starting, configure `.agents/rules/engineering-profile.md` and the Produc
 
 | File | Role |
 | :--- | :--- |
-| `.harness/prompts/writer.md` | Instructs the writer to read the PRD, index, and only touched baselines; draft requirements, complete the PRD coverage matrix, and reserve IDs. |
-| `.harness/prompts/critic.md` | Independently reviews PRD coverage, baseline collisions, engineering constraints, requirement syntax, and testability. It returns `STATUS: APPROVED` or `STATUS: REJECTED`. |
-| `.harness/prompts/merger.md` | Applies active SPEC deltas to capability baselines, updates provenance and change logs, updates the index, and archives the SPEC. |
+| `.harness/prompts/writer.md` | Instructs the writer to read `.agents/rules/domain-glossary.md`, the PRD, index, and only touched baselines; draft requirements using `spec-template.md`, add `US-X` scenarios, complete the PRD coverage matrix (`In Scope`, `REQ-XX`, `BR-XX`), and reserve IDs. |
+| `.harness/prompts/critic.md` | Independently reviews PRD coverage & duplicate mappings, domain glossary compliance, `US-X` capability mapping, baseline collisions, engineering constraints, requirement syntax, and testability. It returns `STATUS: APPROVED` or `STATUS: REJECTED`. |
+| `.harness/prompts/merger.md` | Applies active SPEC deltas to capability baselines, updates provenance and change logs, updates the index, and archives the SPEC (and its reference task list if present). |
+| `.harness/prompts/task-planner.md` | Generates a reference engineering task list (`tasks-XXX-<slug>.md`) from a `Ready for Dev` SPEC using `task-list-template.md`, grouped by `CAP-XX` with multi-ID tags (`[SPEC-XXX][FR-XXX][FR-YYY]`). |
+| `.harness/prompts/prd-references.md` | Organizes local PRD supporting documents under `artifacts/prds/references/prd-XXX/` and indexes them in `README.md` without modifying the write-once PRD. |
 
 ### Antigravity Workflows
 
-`.agents/workflows/prd-to-spec.md` and `.agents/workflows/spec-to-baseline.md` provide the slash-command versions of the writer and merge workflows. They follow the same governance, templates, and validators as the shell orchestrators.
+- `.agents/workflows/prd-to-spec.md` — slash-command workflow for drafting, validating, reviewing, and promoting a Feature SPEC from a Lean PRD.
+- `.agents/workflows/spec-to-task.md` — generates a reference engineering task list (`artifacts/specs/active/tasks-XXX-<slug>.md`) from an approved `Ready for Dev` SPEC.
+- `.agents/workflows/spec-to-baseline.md` — consolidates a shipped SPEC into capability baselines and archives it (alongside its `tasks-XXX-<slug>.md` if present).
+- `.agents/workflows/add-capability.md` — registers a new `CAP-XX`, allocates non-overlapping `FR`/`NFR` ranges in `spec-index.md`, and creates its baseline file from `cap-baseline-template.md`.
 
 ## PRD-to-SPEC Workflow
 
