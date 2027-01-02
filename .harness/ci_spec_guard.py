@@ -38,8 +38,8 @@ def main() -> int:
     for status, path in staged:
         p = Path(path)
 
-        # Rule 1: Guard specs/active/spec-XXX-*.md
-        if path.startswith("artifacts/specs/active/spec-") and status != "D":
+        # Rule 1: Guard specs/active/spec-XXX-*.md (skip template)
+        if path.startswith("artifacts/specs/active/spec-") and p.name != "spec-template.md" and status != "D":
             if not index_modified:
                 errors.append(f"{path} was modified without updating specs/spec-index.md")
             spec_num = re.search(r"spec-(\d{3,})-", p.name)
